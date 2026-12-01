@@ -15,7 +15,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 2 | Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing. |
+| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 1 | Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing. |
 | [Oscaro Search API](#oscaro-search-api) | `/v2/oscaro/search` | 2 | Oscaro Search API. Search auto parts by keyword, search URL or category listing on oscaro.com, oscaro.es and oscaro.pt. Returns prices and pagination via browser rendering. |
 
 ## Table of contents
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing.
 
-`GET | POST https://api.piloterr.com/v2/oscaro/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/oscaro/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -334,7 +334,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/oscaro/product` **2**, `/v2/oscaro/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/oscaro/product` **1**, `/v2/oscaro/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Oscaro API return?
 
@@ -377,9 +377,9 @@ Use Piloterr from your own language with a typed client:
 - [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
+- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
+- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
-- [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
-- [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
