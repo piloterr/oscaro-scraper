@@ -8,15 +8,15 @@
 
 The **Piloterr Oscaro Scraper API** lets you extract public data from Oscaro as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Oscaro Product API** — Oscaro Product API.
-- **Oscaro Search API** — Oscaro Search API.
+- **Oscaro Product API** — Oscaro product API: get auto parts data from an Oscaro product URL, with price, brand, reference, images, ratings and availability.
+- **Oscaro Search API** — Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 100 | Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing. |
-| [Oscaro Search API](#oscaro-search-api) | `/v2/oscaro/search` | 200 | Oscaro Search API. Search auto parts by keyword, search URL or category listing on oscaro.com, oscaro.es and oscaro.pt. Returns prices and pagination via browser rendering. |
+| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 100 | Oscaro product API |
+| [Oscaro Search API](#oscaro-search-api) | `/v2/oscaro/search` | 200 | Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Oscaro Product API
 
-Oscaro Product API. Fetch full auto parts product data from an Oscaro product URL. Returns pricing, brand, reference, images and availability via browser rendering and JSON-LD parsing.
+Oscaro product API: get auto parts data from an Oscaro product URL, with price, brand, reference, images, ratings and availability.
 
 `GET | POST https://api.piloterr.com/v2/oscaro/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -159,7 +159,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Oscaro Search API
 
-Oscaro Search API. Search auto parts by keyword, search URL or category listing on oscaro.com, oscaro.es and oscaro.pt. Returns prices and pagination via browser rendering.
+Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination.
 
 `GET | POST https://api.piloterr.com/v2/oscaro/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
