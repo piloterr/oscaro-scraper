@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Oscaro Scraper API by Piloterr – scrape Oscaro data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oscaro-scraper"><img src="images/banner.png" alt="Oscaro Scraper API by Piloterr – scrape Oscaro data as JSON" width="100%"></a>
 </p>
 
 # Oscaro Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Oscaro Scraper API** lets you extract public data from Oscaro as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Oscaro Product API** — Oscaro product API: get auto parts data from an Oscaro product URL, with price, brand, reference, images, ratings and availability.
-- **Oscaro Search API** — Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination.
+- **Oscaro Product API** — Get an Oscaro car part from its product URL: title, price, brand, reference, images and stock, for price tracking or catalogue enrichment.
+- **Oscaro Search API** — Search Oscaro car parts by keyword, search URL or category page in France, Spain or Portugal, and get titles, prices and product URLs.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 100 | Oscaro product API |
-| [Oscaro Search API](#oscaro-search-api) | `/v2/oscaro/search` | 200 | Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination. |
+| [Oscaro Product API](#oscaro-product-api) | `/v2/oscaro/product` | 100 | Get an Oscaro car part from its product URL |
+| [Oscaro Search API](#oscaro-search-api) | `/v2/oscaro/search` | 200 | Search Oscaro car parts by keyword, search URL or category page in France, Spain or Portugal, and get titles, prices and product URLs. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Oscaro Product API
 
-Oscaro product API: get auto parts data from an Oscaro product URL, with price, brand, reference, images, ratings and availability.
+Get an Oscaro car part from its product URL: title, price, brand, reference, images and stock, for price tracking or catalogue enrichment.
 
 `GET | POST https://api.piloterr.com/v2/oscaro/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Oscaro product API: get auto parts data from an Oscaro product URL, with price, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Oscaro product page URL (`*-{sku}-p` suffix). |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | URL of a product page on oscaro.com, oscaro.es or oscaro.pt, ending in the product numbers followed by -p. The shop is taken from the domain. |
+| `return_page_source` | boolean | — | When true, returns the raw catalogue record as a JSON string in result instead of the parsed fields. Defaults to false. |
 
 ### Python example
 
@@ -127,18 +127,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.oscaro.com/huile-moteur-motul-102208-15213891-1862-p",
-  "brand": "MOTUL",
-  "price": 13.28,
-  "title": "MOTUL - SPECIFIC 0720 5W-30  1L - ref. 102208 - Huile moteur",
+  "url": "https://www.oscaro.es/filtro-de-aceite-purflux-l343d-13644654-7-p",
+  "brand": "PURFLUX",
+  "price": 9.4,
+  "title": "Filtro de aceite PURFLUX L343D",
   "images": [
-    "https://oscaro.media/catalog/images/oscjpg/normal/1114/specific 0720 5w30 1l.jpg"
+    "https://oscaro.media/catalog/images/oscjpg/normal/38/purflux%20l343d_fr_bulletin.jpg"
   ],
   "currency": "EUR",
   "in_stock": true,
-  "image_url": "https://oscaro.media/catalog/images/oscjpg/normal/1114/specific 0720 5w30 1l.jpg",
-  "reference": "102208",
-  "product_id": "15213891"
+  "image_url": "https://oscaro.media/catalog/images/oscjpg/normal/38/purflux%20l343d_fr_bulletin.jpg",
+  "reference": "L343D",
+  "product_id": "13644654"
 }
 ```
 
@@ -146,20 +146,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `image_url` | string |  |
-| `reference` | string |  |
-| `product_id` | string |  |
+| `url` | string | URL of the product page. |
+| `brand` | string | Manufacturer of the part. |
+| `price` | number | Price including VAT, when the catalogue gives one. |
+| `title` | string | Part type, brand and reference. |
+| `images` | string[] | Picture URLs; holds the main picture. |
+| `currency` | string | Currency of the price, ISO code. |
+| `in_stock` | boolean | Whether the part can be ordered. |
+| `image_url` | string | Main picture of the part. |
+| `reference` | string | Manufacturer reference. |
+| `product_id` | string | Oscaro article number. |
 
 ## Oscaro Search API
 
-Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, .es and .pt, with prices and pagination.
+Search Oscaro car parts by keyword, search URL or category page in France, Spain or Portugal, and get titles, prices and product URLs.
 
 `GET | POST https://api.piloterr.com/v2/oscaro/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -167,10 +167,10 @@ Search Oscaro auto parts by keyword, search URL or category page on oscaro.com, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword, search URL, or category listing URL (`*-{id}-g`). |
-| `region` | string | — | Target shop when `query` is a keyword (default: `com`). |
-| `page` | number | — | 1-based page number override for category listing URLs (default: read from URL or `1`). Uses `?page=2` on `*-g` pages. |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | A keyword, a search URL, or a category URL ending in a number followed by -g, on oscaro.com, oscaro.es or oscaro.pt. |
+| `region` | string | — | Shop searched with a keyword: com or fr for France, es for Spain, pt for Portugal. Defaults to com. A URL sets the shop itself. |
+| `page` | number | — | Page of a category, starting at 1. A keyword search has a single page. |
+| `return_page_source` | boolean | — | When true, returns the page HTML in result instead of the parsed fields. Defaults to false. |
 
 ### Python example
 
@@ -248,20 +248,20 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.oscaro.com/moteur-electrique-pulseur-dair-habitacle-magneti-marelli-069412247010-13361124-793-p",
-      "price": 91.79,
-      "title": "Moteur électrique, pulseur d'air habitacle MAGNETI MARELLI - 069412247010",
+      "url": "https://www.oscaro.com/moteur-electrique-pulseur-dair-habitacle-febi-bilstein-38751-5090092-793-p",
+      "price": 37.74,
+      "title": "Moteur électrique, pulseur d'air habitacle FEBI BILSTEIN - 38751",
       "currency": "EUR",
-      "image_url": "https://oscaro.media/catalog/images/jpg/normal/95/mt_mte247ax-wr.jpg",
-      "product_id": "13361124-793"
+      "image_url": "https://oscaro.media/catalog/images/jpg/normal/101/38751_1.jpg",
+      "product_id": "5090092-793"
     },
     {
-      "url": "https://www.oscaro.com/moteur-electrique-pulseur-dair-habitacle-magneti-marelli-069412215010-13485530-793-p",
-      "price": 47.6,
-      "title": "Moteur électrique, pulseur d'air habitacle MAGNETI MARELLI - 069412215010",
+      "url": "https://www.oscaro.com/moteur-electrique-pulseur-dair-habitacle-magneti-marelli-069412305010-13495420-793-p",
+      "price": 77.69,
+      "title": "Moteur électrique, pulseur d'air habitacle MAGNETI MARELLI - 069412305010",
       "currency": "EUR",
-      "image_url": "https://oscaro.media/catalog/images/jpg/normal/95/mt_mte215ax_wr.jpg",
-      "product_id": "13485530-793"
+      "image_url": "https://oscaro.media/catalog/images/jpg/normal/95/mt_mte305ax-wr.jpg",
+      "product_id": "13495420-793"
     }
   ],
   "pagination": {
@@ -278,14 +278,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listed parts: product_id, title, url, currency, and image_url and price when the tile shows them. |
 | `results[].url` | string |  |
 | `results[].price` | number |  |
 | `results[].title` | string |  |
 | `results[].currency` | string |  |
 | `results[].image_url` | string |  |
 | `results[].product_id` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (parts on this page), total_pages (category pages), total_results (null) and next (URL of the following category page). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -319,7 +319,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Oscaro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Oscaro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -335,7 +335,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/oscaro/product` **100**, `/v2/oscaro/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/oscaro/product` **100**, `/v2/oscaro/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper) for plans.
 
 ### What data does the Oscaro API return?
 
@@ -386,20 +386,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oscaro-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oscaro-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oscaro-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Oscaro is a trademark of its respective owner. This repository is not affiliated with or endorsed by Oscaro. Examples are released under the MIT license.</sub>
